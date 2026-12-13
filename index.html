@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lazaro</title>
-<meta name="claude:search" content="Página divertida com o nome Lazaro no centro da tela. Ao clicar, o nome vira Lazz, Lazin e Lazinho. Cada versão tem fonte, cores, animação e confete inspirados na estética de um álbum pop diferente: bege suave com serifa, rosa com rabisco, preto e cinza com letras maiúsculas, e roxo escuro com letra cursiva rosa.">
+<meta name="claude:search" content="Página divertida com o nome Lazaro no centro da tela. Ao clicar, o nome vira Lazz, Lazin, Lazinho e meu amor L+L. Cada versão tem fonte, cores, animação e confete inspirados na estética de um álbum pop diferente: bege suave com serifa, rosa com rabisco, preto e cinza com letras maiúsculas, roxo escuro com letra cursiva rosa e, por último, roxo com serifa branca e corações.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Permanent+Marker&family=DM+Serif+Display&family=Dancing+Script:wght@700&display=swap">
 <style>
 :root{
@@ -27,13 +27,19 @@ body[data-s="0"]{--ink:#5a4636}
 body[data-s="1"]{--ink:#161616}
 body[data-s="2"]{--ink:#111}
 body[data-s="3"]{--ink:#ffb3d6}
+body[data-s="4"]{--ink:#fff}
 
 .bg{position:fixed;inset:0;opacity:0;transition:opacity .7s ease;z-index:0}
-body[data-s="0"] .b0,body[data-s="1"] .b1,body[data-s="2"] .b2,body[data-s="3"] .b3{opacity:1}
+body[data-s="0"] .b0,
+body[data-s="1"] .b1,
+body[data-s="2"] .b2,
+body[data-s="3"] .b3,
+body[data-s="4"] .b4{opacity:1}
 .b0{background:radial-gradient(ellipse at 50% 35%,#e6d6c0 0%,#c9b498 60%,#b79f82 100%)}
 .b1{background:linear-gradient(180deg,#f7c3d3 0%,#f2a9c1 100%)}
 .b2{background:linear-gradient(180deg,#c9c9ca 0%,#8c8c8e 70%,#6e6e70 100%)}
 .b3{background:radial-gradient(ellipse at 50% 40%,#4b2c57 0%,#2b1836 70%,#1c0f25 100%)}
+.b4{background:radial-gradient(ellipse at 50% 40%,#4b2c57 0%,#2b1836 70%,#1c0f25 100%)}
 
 button.name{
   all:unset;cursor:pointer;display:flex;justify-content:center;position:relative;z-index:1;
@@ -42,15 +48,18 @@ button.name{
 }
 button.name:active{transform:scale(.93)}
 button.name:focus-visible{outline:4px dashed var(--ink);outline-offset:8px;border-radius:24px}
-.l{display:inline-block;will-change:transform}
+/* white-space:pre mantém os espaços entre as letras (necessário para "meu amor L+L") */
+.l{display:inline-block;will-change:transform;white-space:pre}
+
+/* Animações compartilhadas pelas versões 0 e 4 */
+@keyframes drop{from{transform:translateY(-120vh) rotate(-30deg)}to{transform:none}}
+@keyframes float{50%{transform:translateY(-.12em) rotate(2deg)}}
 
 /* 0 · Sweetener: serifa suave, bege, flutuando como nuvem */
 .s0{font-family:"Playfair Display",Georgia,serif;font-weight:700}
 .s0 .l{text-shadow:0 .03em .3em #fff9;
   animation:drop .9s cubic-bezier(.3,1.5,.5,1) both, float 3.4s ease-in-out infinite;
   animation-delay:calc(var(--i)*90ms),calc(1s + var(--i)*170ms)}
-@keyframes drop{from{transform:translateY(-120vh) rotate(-30deg)}to{transform:none}}
-@keyframes float{50%{transform:translateY(-.12em) rotate(2deg)}}
 
 /* 1 · thank u, next: rabisco de caneta, letras bagunçadas */
 .s1{font-family:"Permanent Marker","Comic Sans MS",cursive;font-size:clamp(3.2rem,18vw,11rem)}
@@ -78,6 +87,13 @@ button.name:focus-visible{outline:4px dashed var(--ink);outline-offset:8px;borde
 @keyframes twirl{from{transform:scale(0) rotate(-360deg)}to{transform:none}}
 @keyframes twinkle{0%,100%{transform:rotate(-4deg) scale(1);filter:brightness(1)}50%{transform:rotate(4deg) scale(1.1);filter:brightness(1.35)}}
 
+/* 4 · meu amor L+L: serifa branca no roxo, flutuando (frase longa, fonte menor) */
+.s4{font-family:"Playfair Display",Georgia,serif;font-weight:700;
+  font-size:clamp(2.4rem,12vw,7rem);flex-wrap:wrap;max-width:95vw;text-align:center}
+.s4 .l{text-shadow:0 .03em .3em #fff6;
+  animation:drop .9s cubic-bezier(.3,1.5,.5,1) both, float 3.4s ease-in-out infinite;
+  animation-delay:calc(var(--i)*70ms),calc(1s + var(--i)*140ms)}
+
 .dots{display:flex;gap:.6rem;margin-top:1.5rem;position:relative;z-index:1}
 .dots i{width:.8rem;height:.8rem;border-radius:50%;background:currentColor;opacity:.3;transition:.3s}
 .dots i.on{opacity:1;transform:scale(1.5)}
@@ -90,14 +106,14 @@ button.name:focus-visible{outline:4px dashed var(--ink);outline-offset:8px;borde
 </style>
 </head>
 <body data-s="0">
-<div class="bg b0"></div><div class="bg b1"></div><div class="bg b2"></div><div class="bg b3"></div>
+<div class="bg b0"></div><div class="bg b1"></div><div class="bg b2"></div><div class="bg b3"></div><div class="bg b4"></div>
 <button class="name s0" id="name"></button>
-<div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 
 <script>
-const names=["Lazaro","Lazz","Lazin","Lazinho"];
-const bursts=[["☁️","🤍","🍯","✨"],["💅","🩷","💋","📱"],["🐰","🖤","🤍","⚡"],["🎀","💗","✨","🌙"]];
-const gravity=[40,60,120,30];
+const names=["Lazaro","Lazz","Lazin","Lazinho","meu amor L+L"];
+const bursts=[["☁️","🤍","🍯","✨"],["💅","🩷","💋","📱"],["🐰","🖤","🤍","⚡"],["🎀","💗","✨","🌙"],["🤍","🤍","🤍"]];
+const gravity=[40,60,120,30,40];
 const btn=document.getElementById("name"),dots=[...document.querySelectorAll("#dots i")];
 let s=0;
 
